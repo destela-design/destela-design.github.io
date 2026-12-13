@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stela · des★ela — Portfólio</title>
+<meta name="claude:search" content="Portfólio interativo de uma designer gráfica contado como uma jornada única: ao rolar, o retrato dela atravessa a tela, palavras acendem, trabalhos deslizam na horizontal e abrem em transição imersiva, e um mural de artes se expande. Fundo 3D de malha de pontos ondulando em roxo, lilás, creme e dourado.">
+<meta name="description" content="Conheça Maria Eduarda Stela Silva, designer gráfico de Florianópolis: identidade visual, social media, varejo óptico para 280+ óticas e direção de arte com Claude.">
+<meta property="og:title" content="Stela · des★ela — Portfólio">
+<meta property="og:description" content="Uma jornada para me conhecer. Bora criar algo que brilhe?">
+<meta property="og:image" content="img/p/cica_003.jpg">
+<meta name="theme-color" content="#F4ECF1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%23F9B000' d='M0-50C3.6-17 13.5-5.5 50 0 13.5 5.5 3.6 17 0 50-3.6 17-13.5 5.5-50 0-13.5-5.5-3.6-17 0-50Z' transform='rotate(18)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<a class="skip" href="#ch-contato">Pular para o contato</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="s" viewBox="-50 -50 100 100"><path d="M0-50C3.6-17 13.5-5.5 50 0 13.5 5.5 3.6 17 0 50-3.6 17-13.5 5.5-50 0-13.5-5.5-3.6-17 0-50Z" transform="rotate(18)"/></symbol>
+</defs></svg>
+
+<!-- living background: dotted wave mesh -->
+<canvas class="mesh" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- intro veil -->
+<div class="veil" aria-hidden="true"><img class="veil__logo" src="img/logo_cream.png" alt=""><i class="veil__glow"></i></div>
+
+<!-- cursor: inverting lens -->
+<div class="lens" aria-hidden="true"><i class="lens__dot"></i><i class="lens__glass"></i></div>
+<div class="tag" aria-hidden="true"></div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<header class="top">
+  <a class="top__logo" href="#ch-oi" data-go="0" aria-label="des★ela — voltar ao início"><img src="img/logo_purple.png" alt="des★ela"></a>
+  <p class="top__where" aria-live="polite"><svg aria-hidden="true"><use href="#s"/></svg><em>01</em><small>/ 07</small><b>Oi</b></p>
+  <a class="pill" href="#ch-contato" data-go="6"><span class="pill__l">Bora conversar</span><span class="pill__s">Contato</span></a>
+</header>
+
+<nav class="rail" aria-label="Jornada">
+  <button type="button" data-go="0"><i></i><span>Oi</span></button>
+  <button type="button" data-go="1"><i></i><span>Quem sou</span></button>
+  <button type="button" data-go="2"><i></i><span>O que faço</span></button>
+  <button type="button" data-go="3"><i></i><span>Trabalhos</span></button>
+  <button type="button" data-go="4"><i></i><span>Mural</span></button>
+  <button type="button" data-go="5"><i></i><span>Claude</span></button>
+  <button type="button" data-go="6"><i></i><span>Contato</span></button>
+</nav>
+
+<!-- the one stage: everything happens here while you scroll -->
+<main class="stage">
+
+  <!-- persistent portrait: travels through the first chapters -->
+  <div class="me" aria-hidden="true">
+    <div class="me__glow"></div>
+    <img src="img/stela.webp" alt="">
+    <img class="me__dark" src="img/stela_dark.webp" alt="">
+  </div>
+
+  <!-- 01 oi -->
+  <article class="ch ch-oi" id="ch-oi" aria-label="Apresentação">
+    <p class="kicker">Portfólio 2025—2026 · Florianópolis</p>
+    <h1 class="hello">
+      <span class="fr hello__a"><span data-split>Oi, eu sou a</span></span>
+      <span class="g8 hello__b"><span data-split>Stela</span><b class="dot">.</b></span>
+    </h1>
+    <p class="hello__lead">Designer gráfico, diretora de arte e editora de vídeo.<br>Esta é uma pequena viagem pelo que eu faço.</p>
+    <div class="scrollhint mono"><span>role para me conhecer</span><i></i></div>
+    <span class="br hello__brush" aria-hidden="true">prazer!</span>
+  </article>
+
+  <!-- 02 quem sou -->
+  <article class="ch ch-quem" id="ch-quem" aria-label="Quem sou">
+    <p class="kicker">Quem sou</p>
+    <p class="words">Designer gráfico de Florianópolis, estudante de Publicidade e dona de um olhar que <em class="is">não sossega.</em> Fui <b>designer pleno na Hype Mídia</b>, desenhando para óticas do Brasil inteiro, e criei a <b>des★ela</b>, a agência que faz marcas brilharem do jeito delas.</p>
+    <ul class="nums" role="list">
+      <li><strong class="g8 cond"><span data-to="280">0</span><i>+</i></strong><span>óticas atendidas</span></li>
+      <li><strong class="g8 cond"><span data-to="2700" data-sep>0</span><i>+</i></strong><span>peças de varejo em 1 ano</span></li>
+      <li><strong class="fr"><span data-to="7">0</span></strong><span>agências &amp; estúdios</span></li>
+      <li><strong class="fr-up"><span data-to="1">0</span><svg><use href="#s"/></svg></strong><span>agência própria</span></li>
+    </ul>
+  </article>
+
+  <!-- 03 o que faço -->
+  <article class="ch ch-faco" id="ch-faco" aria-label="O que eu faço">
+    <p class="kicker">Seis jeitos de fazer <span class="br">brilhar</span></p>
+    <ol class="ways" role="list">
+      <li><span class="g8">Identidade visual</span><small>Do logo ao mascote, do pote ao outdoor.</small></li>
+      <li><span class="fr">social media</span><small>Carrosséis que seguram o dedo.</small></li>
+      <li><span class="g8 cond">VAREJO &amp; PERFORMANCE</span><small>Oferta clara, preço gigante, CTA certo.</small></li>
+      <li><span class="is">Direção de arte</span><small>Luz, recorte e composição que vendem.</small></li>
+      <li><span class="mono">EDIÇÃO DE VÍDEO</span><small>Reels e anúncios com gancho em 3 segundos.</small></li>
+      <li><span class="fr-up">Arte com <em class="fr">Claude</em></span><small>Artes hiperdetalhadas: eu dirijo, o Claude constrói.</small></li>
+    </ol>
+    <div class="ways__count mono"><b>01</b> / 06</div>
+    <ul class="tools" role="list" aria-label="Ferramentas">
+      <li>Photoshop</li><li>Illustrator</li><li>Premiere</li><li>After Effects</li><li>Lightroom</li><li>InDesign</li><li>CapCut</li><li>UI/UX</li><li class="hot">Claude &amp; IA</li>
+    </ul>
+  </article>
+
+  <!-- 04 trabalhos -->
+  <article class="ch ch-trab" id="ch-trabalhos" aria-label="Trabalhos">
+    <div class="trab__head">
+      <p class="kicker">Trabalhos selecionados</p>
+      <h2 class="h2"><span class="g8">Sete</span> <span class="fr">histórias</span></h2>
+      <p class="trab__hint mono"><span class="hint-fine">clique para entrar</span><span class="hint-touch">toque para entrar</span></p>
+    </div>
+    <div class="track" role="list"></div>
+  </article>
+
+  <!-- 05 mural -->
+  <article class="ch ch-mural" id="ch-mural" aria-label="Mural de varejo óptico">
+    <div class="window">
+      <div class="wall"></div>
+      <div class="wall__veil"></div>
+      <div class="wall__copy">
+        <p class="kicker gold">Hype Mídia · designer pleno · 2025 — 2026</p>
+        <h2 class="h2"><span class="g8">Varejo</span><br><span class="fr gold">óptico</span></h2>
+        <p>Campanhas para mais de <b class="gold">280 óticas</b> de norte a sul. Mesmo objetivo, nenhuma arte igual: a cidade grande no topo, gente real usando, preço que grita e um botão que parece botão.</p>
+        <p class="wall__big g8 cond"><span data-to="2700" data-sep>0</span>+ <small class="mono">peças em um ano</small></p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 06 claude -->
+  <article class="ch ch-claude" id="ch-claude" aria-label="Direção de arte com Claude">
+    <div class="claude__text">
+      <p class="kicker">Direção de arte com IA</p>
+      <h2 class="h2"><span class="g8">Eu dirijo,</span><br><span class="fr">o Claude</span> <span class="br goldd">constrói.</span></h2>
+      <p>Eu defino conceito, luz, texturas, tipografia e a hierarquia da oferta; o Claude executa com precisão. A imagem nasce <b>sem texto</b> a partir de prompts hiperdetalhados, e o texto é montado em código com fontes reais.</p>
+      <ol class="flow" role="list"><li>Briefing</li><li>Prompt detalhado</li><li>Imagem sem texto</li><li>Layout em código</li><li>Arte final</li></ol>
+    </div>
+    <div class="deck">
+      <button class="card" type="button" style="--i:0" data-full="img/p/claude_vivance.jpg" data-tag="ampliar"><img src="img/p/claude_vivance.jpg" alt="Ótica Vivance: armações por R$1 na compra das lentes"></button>
+      <button class="card" type="button" style="--i:1" data-full="img/p/claude_exata.jpg" data-tag="ampliar"><img src="img/p/claude_exata.jpg" alt="Ótica Exata 57 anos: óculos completo multifocal"></button>
+      <button class="card" type="button" style="--i:2" data-full="img/p/claude_mak.jpg" data-tag="ampliar"><img src="img/p/claude_mak.jpg" alt="Mak Ótica: óculos completo monofocal com filtro azul"></button>
+      <button class="card" type="button" style="--i:3" data-full="img/p/claude_chilli.jpg" data-tag="ampliar"><img src="img/p/claude_chilli.jpg" alt="Óticas Chilli: armações por R$199,90"></button>
+    </div>
+  </article>
+
+  <!-- 07 contato -->
+  <article class="ch ch-contato" id="ch-contato" aria-label="Contato">
+    <div class="sun" aria-hidden="true"><svg><use href="#s"/></svg></div>
+    <p class="kicker">Vamos conversar?</p>
+    <h2 class="bye"><span class="fr">Bora criar</span><br><span class="is">algo que</span> <span class="br shimmer">brilhe?</span></h2>
+    <ul class="links" role="list">
+      <li><span class="mono">E-mail</span><button type="button" class="copy" data-copy="steladestela@gmail.com" data-tag="copiar">steladestela@gmail.com</button></li>
+      <li><span class="mono">WhatsApp</span><a href="https://wa.me/5548988794778" target="_blank" rel="noopener" data-tag="abrir">(48) 98879-4778</a></li>
+      <li><span class="mono">Behance</span><a href="https://www.behance.net/mariaestelas" target="_blank" rel="noopener" data-tag="abrir">behance.net/mariaestelas</a></li>
+    </ul>
+    <p class="sign mono">© 2026 Maria Eduarda Stela Silva · des★ela</p>
+  </article>
+</main>
+
+<!-- scroll length of the journey -->
+<div class="runway" aria-hidden="true"></div>
+
+<!-- project overlay -->
+<div class="proj" role="dialog" aria-modal="true" aria-labelledby="proj-title" hidden>
+  <div class="proj__inner">
+    <header class="proj__top">
+      <span class="proj__n mono"></span>
+      <button class="proj__close" type="button" aria-label="Fechar projeto" data-tag="fechar"><span></span><span></span></button>
+    </header>
+    <div class="proj__body">
+      <div class="proj__text">
+        <p class="proj__kicker kicker"></p>
+        <h2 class="proj__title" id="proj-title"></h2>
+        <p class="proj__desc"></p>
+        <ul class="proj__tags" role="list"></ul>
+        <div class="proj__nav">
+          <button class="proj__prev" type="button" data-tag="anterior"><small class="mono">Projeto anterior</small><b></b></button>
+          <button class="proj__next" type="button" data-tag="próximo"><small class="mono">Próximo projeto</small><b></b></button>
+        </div>
+      </div>
+      <div class="proj__gallery" tabindex="0" aria-label="Galeria do projeto: arraste ou role para o lado"></div>
+      <div class="proj__bar"><i></i></div>
+    </div>
+    <div class="proj__arrows">
+      <button class="ga ga--prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ga ga--next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="pull" role="dialog" aria-modal="true" aria-label="Arte ampliada" hidden>
+  <div class="pull__bg"></div>
+  <div class="pull__img"><img alt=""></div>
+  <button class="pull__close" type="button" aria-label="Fechar arte" data-tag="fechar"><span></span><span></span></button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
