@@ -353,6 +353,10 @@ body.night .shimmer{background-image:linear-gradient(100deg,var(--ouro) 20%,#FFF
 .ch-quem .nums{grid-template-columns:repeat(4,minmax(0,auto));gap:14px clamp(18px,2.2vw,40px);max-width:calc(52vw - var(--pad) - 60px)}
 .ch-quem .nums strong{font-size:clamp(44px,4.2vw,84px)}
 .ch-quem .nums li>span{max-width:13ch}
+.quem__more{margin-top:clamp(14px,1.6vh,22px);max-width:min(760px,calc(52vw - var(--pad) - 60px));font-size:clamp(14px,1.02vw,18px);line-height:1.5;opacity:.86;text-shadow:0 0 18px var(--halo)}
+.quem__more p+p{margin-top:.7em}
+.quem__more b{font-weight:600;opacity:1}
+.ch-quem .nums{margin-top:clamp(18px,3vh,40px)}
 @media (max-width:1000px){
   .ch-quem .words,.ch-quem .nums{max-width:100%}
   .ch-quem .nums{grid-template-columns:repeat(2,auto)}
@@ -478,7 +482,8 @@ body.night .card:hover{box-shadow:0 40px 80px -24px rgba(0,0,0,.6),0 0 0 2px var
   /* quem sou: text below the avatar */
   .ch-quem{justify-content:flex-start;padding-top:calc(92px + 25vw + 34px);padding-bottom:40px}
   .ch-quem .words{font-size:clamp(19px,min(5.2vw,2.8vh),30px);line-height:1.28;margin-top:14px}
-  .ch-quem .nums{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px;margin-top:26px;max-width:100%}
+  .quem__more{max-width:100%;font-size:clamp(12.5px,min(3.4vw,1.75vh),15px);line-height:1.42;margin-top:10px}
+  .ch-quem .nums{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px;margin-top:18px;max-width:100%}
   .ch-quem .nums strong{font-size:clamp(30px,8.6vw,46px)}
   .ch-quem .nums li>span{font-size:9px;letter-spacing:.1em;max-width:10ch}
   .me.avatar .me__glow{opacity:1;left:-6%;right:-6%;top:-2%;height:62%}
