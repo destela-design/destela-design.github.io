@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Mr+Dafoe&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="is-loading">
 <a class="skip" href="#ch-contato">Pular para o contato</a>
@@ -36,8 +36,8 @@
 
 <header class="top">
   <a class="top__logo" href="#ch-oi" data-go="0" aria-label="des★ela — voltar ao início"><img src="img/logo_purple.png" alt="des★ela"></a>
-  <p class="top__where" aria-live="polite"><svg aria-hidden="true"><use href="#s"/></svg><em>01</em><small>/ 07</small><b>Oi</b></p>
-  <a class="pill" href="#ch-contato" data-go="6"><span class="pill__l">Bora conversar</span><span class="pill__s">Contato</span></a>
+  <p class="top__where" aria-live="polite"><svg aria-hidden="true"><use href="#s"/></svg><em>01</em><small>/ 08</small><b>Oi</b></p>
+  <a class="pill" href="#ch-contato" data-go="7"><span class="pill__l">Bora conversar</span><span class="pill__s">Contato</span></a>
 </header>
 
 <nav class="rail" aria-label="Jornada">
@@ -45,9 +45,10 @@
   <button type="button" data-go="1"><i></i><span>Quem sou</span></button>
   <button type="button" data-go="2"><i></i><span>O que faço</span></button>
   <button type="button" data-go="3"><i></i><span>Trabalhos</span></button>
-  <button type="button" data-go="4"><i></i><span>Mural</span></button>
-  <button type="button" data-go="5"><i></i><span>Claude</span></button>
-  <button type="button" data-go="6"><i></i><span>Contato</span></button>
+  <button type="button" data-go="4"><i></i><span>Vídeo</span></button>
+  <button type="button" data-go="5"><i></i><span>Mural</span></button>
+  <button type="button" data-go="6"><i></i><span>Claude</span></button>
+  <button type="button" data-go="7"><i></i><span>Contato</span></button>
 </nav>
 
 <!-- the one stage: everything happens here while you scroll -->
@@ -115,7 +116,37 @@
     <div class="track" role="list"></div>
   </article>
 
-  <!-- 05 mural -->
+  <!-- 05 vídeo: o zootropo -->
+  <article class="ch ch-video" id="ch-video" aria-label="Edição de vídeo">
+    <canvas class="film" aria-hidden="true"></canvas>
+    <div class="film__text">
+      <p class="kicker">Edição de vídeo</p>
+      <h2 class="h2 film__h"><span class="fr">Edito para</span> <span class="film__verbs" role="text" aria-live="polite"></span></h2>
+      <div class="film__infos">
+        <div class="film__info"><h3>Anúncio da Hype Mídia</h3><p>Conversa direta com o dono de ótica. A legenda segue a voz, e o motion só entra para fixar o que importa.</p><ul role="list"><li>Anúncio</li><li>Motion graphics</li><li>Legenda animada</li></ul></div>
+        <div class="film__info"><h3>A história do Club Penguin</h3><p>Nostalgia em dois minutos e meio. Tela dividida, cenas do jogo e cortes no ritmo da fala, do primeiro iglu ao fim dos servidores.</p><ul role="list"><li>Storytelling</li><li>Tela dividida</li><li>Legenda</li></ul></div>
+        <div class="film__info"><h3>Versailles Óptica</h3><p>A loja apresentada por quem vive nela. Os detalhes das vitrines entram junto com a fala, em luz quente e verde da marca.</p><ul role="list"><li>Institucional</li><li>Imagens de apoio</li><li>Cor</li></ul></div>
+        <div class="film__info"><h3>Chá revelação do Ravi</h3><p>Praia, família e fumaça azul. Aqui a edição sai da frente e deixa o abraço durar.</p><ul role="list"><li>Evento</li><li>Narrativa</li><li>Cor</li></ul></div>
+      </div>
+      <button class="film__watch pill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Assistir com som</button>
+    </div>
+    <button class="film__hit" type="button" aria-label="Assistir com som, em tela cheia" data-tag="assistir com som"></button>
+    <div class="film__ctl">
+      <button class="film__play" type="button" aria-label="Pausar vídeo" data-tag="pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="i-play" d="M8 4.8v14.4L19.5 12z"/></svg></button>
+      <button class="film__sound" type="button" aria-label="Ligar o som" data-tag="ligar som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8l-4.4-3.9H4z"/><path class="i-on" d="M15 9c1.8 1.6 1.8 4.4 0 6M17.6 6.6c3.2 3 3.2 7.8 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="i-off" d="M15.5 9.8l4.6 4.6M20.1 9.8l-4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <p class="film__tc mono"><b>00:00</b> / <i>00:00</i></p>
+      <p class="film__hint mono"><span class="hint-fine">role, arraste ou use J K L</span><span class="hint-touch">arraste para girar</span></p>
+    </div>
+    <div class="reel" role="slider" tabindex="0" aria-label="Linha do tempo dos vídeos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-tag="arraste">
+      <canvas class="reel__cv" aria-hidden="true"></canvas>
+    </div>
+    <div class="reel__jumps">
+      <button class="reel__jump" type="button">Vender</button><button class="reel__jump" type="button">Contar</button><button class="reel__jump" type="button">Convidar</button><button class="reel__jump" type="button">Emocionar</button>
+    </div>
+    <button class="film__close" type="button" aria-label="Fechar o vídeo" data-tag="fechar" hidden><span></span><span></span></button>
+  </article>
+
+  <!-- 06 mural -->
   <article class="ch ch-mural" id="ch-mural" aria-label="Mural de varejo óptico">
     <div class="window">
       <div class="wall"></div>
@@ -129,7 +160,7 @@
     </div>
   </article>
 
-  <!-- 06 claude -->
+  <!-- 07 claude -->
   <article class="ch ch-claude" id="ch-claude" aria-label="Direção de arte com Claude">
     <div class="claude__text">
       <p class="kicker">Direção de arte com IA</p>
@@ -145,7 +176,7 @@
     </div>
   </article>
 
-  <!-- 07 contato -->
+  <!-- 08 contato -->
   <article class="ch ch-contato" id="ch-contato" aria-label="Contato">
     <div class="sun" aria-hidden="true"><svg><use href="#s"/></svg></div>
     <p class="kicker">Vamos conversar?</p>
@@ -196,6 +227,8 @@
   <button class="pull__close" type="button" aria-label="Fechar arte" data-tag="fechar"><span></span><span></span></button>
 </div>
 
-<script src="app.js"></script>
+<script src="vid/env.js?v=8"></script>
+<script src="film.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

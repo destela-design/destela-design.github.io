@@ -88,6 +88,7 @@ const CH = [
   { el: $('.ch-quem'), len: 150, name: 'Quem sou' },
   { el: $('.ch-faco'), len: 160, name: 'O que faço' },
   { el: $('.ch-trab'), len: 240, name: 'Trabalhos' },
+  { el: $('.ch-video'), len: 380, name: 'Vídeo' },
   { el: $('.ch-mural'), len: 150, name: 'Mural' },
   { el: $('.ch-claude'), len: 130, name: 'Claude' },
   { el: $('.ch-contato'), len: 100, name: 'Contato' },
@@ -129,7 +130,7 @@ attribute vec2 a;
 uniform float t, pr, asp, dpr, sc;
 uniform vec2 mo;
 uniform vec3 cLow, cMid, cHigh, cDeep, cGlint;
-uniform vec4 calm; uniform float calmK;
+uniform vec4 calm; uniform float calmK, au, vk;
 varying vec4 vC;
 void main(){
   // a sheet of dots facing the camera, folding in depth like fabric
@@ -139,7 +140,8 @@ void main(){
   float d = sin(q.x * .9 + t * .16 + sh * .7) * .6 + sin(q.y * 1.25 - t * .12 + q.x * .45) * .42 + sin((q.x - q.y) * 2. + t * .2) * .12;
   // big forms lean to one side, the other side breathes as negative space
   float side = smoothstep(-1.3, .9, a.x * .9 - a.y * .35 + .3 * sin(t * .035 + pr * 2.2));
-  d *= .35 + .9 * side;
+  d *= (.35 + .9 * side) * (1. + au * .3);
+  d += au * .1 * sin(length(w) * 5. - t * 5.);
   vec3 P = vec3(w.x, w.y, d * 1.15);
   float rx = .42, ry = -.28;
   vec3 R1 = vec3(P.x, P.y * cos(rx) - P.z * sin(rx), P.y * sin(rx) + P.z * cos(rx));
@@ -153,8 +155,8 @@ void main(){
   float near = smoothstep(.2, 0., md);
   // calm zone: dots soften and shrink behind the text so it always reads
   float ce = length((clip - calm.xy) / calm.zw);
-  float quiet = calmK * smoothstep(1.05, .3, ce);
-  gl_PointSize = (1.1 + hn * 4.4) * (4.6 / R.z) * dpr * sc * (1. + near * .5) * (1. - quiet * .45);
+  float quiet = max(calmK * smoothstep(1.05, .3, ce), vk * smoothstep(-.3, -.62, clip.y));
+  gl_PointSize = (1.1 + hn * 4.4) * (4.6 / R.z) * dpr * sc * (1. + near * .5 + au * .28) * (1. - quiet * .45);
   // palette comes from the chapter: light (lilac → plum) or night (purple ground, gold waves)
   vec3 col = mix(cLow, cMid, smoothstep(.12, .42, hn));
   col = mix(col, cHigh, smoothstep(.4, .78, hn));
@@ -175,7 +177,7 @@ void main(){ float r = length(gl_PointCoord - .5); float m = smoothstep(.5, .32,
     count = NX * NY;
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, pts, gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['t', 'pr', 'asp', 'dpr', 'mo', 'sc', 'cLow', 'cMid', 'cHigh', 'cDeep', 'cGlint', 'calm', 'calmK'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
+    ['t', 'pr', 'asp', 'dpr', 'mo', 'sc', 'cLow', 'cMid', 'cHigh', 'cDeep', 'cGlint', 'calm', 'calmK', 'au', 'vk'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
   } catch (e) { console.warn(e); gl = null; cv.classList.add('flat'); }
@@ -189,13 +191,19 @@ const MOOD = {
   night: { bg: hex('#1C0533'), ink: hex('#F6ECEC'), low: hex('#3A1563'), mid: hex('#B07A12'), high: hex('#F9B000'), deep: hex('#FFE7A3'), glint: hex('#CDB9FF') },
 };
 const mixc = (a, b, m) => a.map((v, i) => v + (b[i] - v) * m);
-function drawMesh(t, pr, m, cz) {
+// in the video chapter the room takes the colour of the scene that is playing
+function room() {
+  const N = MOOD.night, k = Film.k; if (k < .01) return N;
+  const T = Film.tint, o = 1 - Film.dark * .62, dim = f => T.map(v => v * f), off = c => c.map(v => v * o);   // o: house lights, down in cinema mode
+  return { bg: off(mixc(N.bg, dim(.16), k * .55)), ink: N.ink, low: off(mixc(N.low, dim(.32), k * .7)), mid: off(mixc(N.mid, dim(.62), k * .9)), high: off(mixc(N.high, T, k * .92)), deep: mixc(N.deep, mixc(T, [1, 1, 1], .55), k * .9), glint: N.glint };
+}
+function drawMesh(t, pr, m, cz, N) {
   if (!gl) return;
-  const L = MOOD.light, N = MOOD.night, bg = mixc(L.bg, N.bg, m);
+  const L = MOOD.light, bg = mixc(L.bg, N.bg, m);
   gl.clearColor(bg[0], bg[1], bg[2], 1);
   gl.clear(gl.COLOR_BUFFER_BIT);
   [['cLow', 'low'], ['cMid', 'mid'], ['cHigh', 'high'], ['cDeep', 'deep'], ['cGlint', 'glint']].forEach(([u, k]) => gl.uniform3fv(uni[u], mixc(L[k], N[k], m)));
-  gl.uniform4f(uni.calm, cz[0], cz[1], cz[2], cz[3]); gl.uniform1f(uni.calmK, cz[4]);
+  gl.uniform4f(uni.calm, cz[0], cz[1], cz[2], cz[3]); gl.uniform1f(uni.calmK, cz[4]); gl.uniform1f(uni.au, Film.au * Film.k); gl.uniform1f(uni.vk, Film.k * .92);
   gl.uniform1f(uni.t, t); gl.uniform1f(uni.pr, pr); gl.uniform1f(uni.asp, innerWidth / innerHeight); gl.uniform1f(uni.dpr, DPR); gl.uniform1f(uni.sc, innerWidth < 700 ? .62 : 1);
   gl.uniform2f(uni.mo, mouse.x, mouse.y);
   gl.drawArrays(gl.POINTS, 0, count);
@@ -233,14 +241,16 @@ function counters(root) {
 let wallCounted = false;
 
 // which mood each chapter lives in: 0 light (white ground, purple waves) · 1 night (purple ground, gold waves)
-const THEME = [0, 1, 1, 0, 1, 0, 1];
+const THEME = [0, 1, 1, 0, 1, 1, 0, 1];
 // where each chapter keeps its text (clip space: x,y centre, x,y radius, strength) — the mesh goes quiet there
 const CALM = [
   [-.5, -.02, .6, .85, .82], [.42, -.02, .62, .78, .86], [0, .06, .8, .5, .8], [-.55, .55, .55, .38, .75],
+  [-.72, .1, .72, .95, .9],
   [0, 0, .5, .5, 0], [-.5, 0, .6, .85, .82], [-.42, .05, .7, .8, .84],
 ];
 const CALM_M = [
   [0, .35, 1.3, .65, .78], [0, -.35, 1.3, .75, .84], [0, .05, 1.3, .55, .8], [0, .62, 1.3, .38, .75],
+  [0, .72, 1.3, .34, .8],
   [0, 0, .5, .5, 0], [0, .2, 1.3, .8, .82], [0, .05, 1.3, .9, .84],
 ];
 let calm = CALM[0].slice();
@@ -261,7 +271,7 @@ function frame(now) {
   CH.forEach((ch, i) => {
     const fin = i === 0 ? 1 : sm(clamp((c[i] + .03) / .2));
     const fout = i === CH.length - 1 ? 1 : 1 - sm(clamp((c[i] - .8) / .19));
-    const v = fin * fout;
+    const v = ch.v = fin * fout;
     const dy = (1 - fin) * 46 - (1 - fout) * 46, sc = 1 - (1 - v) * .025;
     ch.el.style.setProperty('--v', v.toFixed(3));
     ch.el.style.transform = v > .999 ? '' : `translate3d(0,${dy.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
@@ -274,7 +284,8 @@ function frame(now) {
   const nextT = THEME[Math.min(ci + 1, THEME.length - 1)];
   const target = lerp(THEME[ci], nextT, sm(clamp((c[ci] - .72) / .34)));
   mood = RM || window.__snap ? target : mood + (target - mood) * (1 - Math.exp(-dt * 3.2));
-  const L = MOOD.light, N = MOOD.night, bg = mixc(L.bg, N.bg, mood), ink = mixc(L.ink, N.ink, mood);
+  // the CSS keeps the plain night colours: changing them every frame would repaint every text; only the WebGL room is tinted
+  const L = MOOD.light, N = room(), bg = mixc(L.bg, MOOD.night.bg, mood), ink = mixc(L.ink, N.ink, mood);
   rootS.setProperty('--bg', rgb(bg)); rootS.setProperty('--ink', rgb(ink));
   rootS.setProperty('--line', rgb(ink, .16)); rootS.setProperty('--glass', rgb(bg, .6)); rootS.setProperty('--halo', rgb(bg, .85));
   me.style.setProperty('--mood', mood.toFixed(3));
@@ -331,21 +342,24 @@ function frame(now) {
   const tw = track.scrollWidth, x0 = mobile ? W * .06 : W * .42, x1 = -(tw - W + (mobile ? W * .06 : W * .1));
   track.style.transform = `translateX(${lerp(x0, x1, clamp((c[3] - .06) / .86)).toFixed(1)}px)`;
 
+  // Vídeo: the zoetrope
+  Film.update(dt, c[4], CH[4].v, t);
+
   // Mural: the window opens to full screen, then closes
-  const open = ease(clamp(c[4] / .3)), close = ease(clamp((c[4] - .78) / .22));
+  const open = ease(clamp(c[5] / .3)), close = ease(clamp((c[5] - .78) / .22));
   const wi = 30 * (1 - open) + 22 * close;
   win.style.setProperty('--wi', wi.toFixed(2) + '%'); win.style.setProperty('--wr', (40 * (1 - open) + 40 * close).toFixed(1) + 'px');
-  const dk = wi < 6 && c[4] > 0 && c[4] < 1; rail.classList.toggle('dark', dk); topBar.classList.toggle('dark', dk);
-  if (!wallCounted && c[4] > .3) { wallCounted = true; counters(win); }
+  const dk = wi < 6 && c[5] > 0 && c[5] < 1; rail.classList.toggle('dark', dk); topBar.classList.toggle('dark', dk);
+  if (!wallCounted && c[5] > .3) { wallCounted = true; counters(win); }
 
   // Claude: the deck fans out (scroll), cards answer the mouse (springs), the process lights up
-  if (CH[5].el.classList.contains('live')) springDeck(ease(clamp((c[5] + .05) / .5)), dt);
-  const fl = Math.floor(clamp((c[5] - .05) / .55) * 5) - 1;
+  if (CH[6].el.classList.contains('live')) springDeck(ease(clamp((c[6] + .05) / .5)), dt);
+  const fl = Math.floor(clamp((c[6] - .05) / .55) * 5) - 1;
   if (fl !== lastFlow) { flow.forEach((li, i) => li.classList.toggle('on', i <= fl)); lastFlow = fl; }
 
   // background
   mouse.x = lerp(mouse.x, mouse.tx, .06); mouse.y = lerp(mouse.y, mouse.ty, .06);
-  drawMesh(RM ? 12 : t, S / TOTAL, mood, calm);
+  drawMesh(RM ? 12 : t, S / TOTAL, mood, calm, N);
 
   // cursor
   lx = lerp(lx, mx, .22); ly = lerp(ly, my, .22);
@@ -357,10 +371,10 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // jump to a chapter
-const OFF = [0, .55, .4, .12, .45, .6, .44];
+const OFF = [0, .55, .4, .12, .14, .45, .6, .44];
 function go(i) { window.scrollTo({ top: (CH[i].start + CH[i].len * OFF[i]) / 100 * VH, behavior: 'auto' }); }
 $$('[data-go]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); go(+b.dataset.go); }));
-$('.skip').addEventListener('click', e => { e.preventDefault(); go(6); setTimeout(() => $('.copy').focus({ preventScroll: true }), 600); });
+$('.skip').addEventListener('click', e => { e.preventDefault(); go(7); setTimeout(() => $('.copy').focus({ preventScroll: true }), 600); });
 
 /* ------------------------------------------------ project overlay */
 const O = $('.proj'), G = $('.proj__gallery'), bar = $('.proj__bar');
